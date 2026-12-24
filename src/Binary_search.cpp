@@ -3,6 +3,7 @@
 #include <chrono>
 #include <fstream>
 #include <iomanip>
+#include <string>
 
 using namespace std;
 using namespace std::chrono;
@@ -27,8 +28,25 @@ int binarySearch(const vector<int>& A, int x) {
     return -1; // khong tim thay
 }
 
+// Ham doc mang tu file trong thu muc tests/
+vector<int> loadTestFile(const string& filename) {
+    ifstream in(filename);
+    if (!in.is_open()) {
+        cout << "Loi: Khong mo duoc file " << filename << "\n";
+        return {};
+    }
+    int n;
+    in >> n;
+    vector<int> A(n);
+    for (int i = 0; i < n; i++) {
+        in >> A[i];
+    }
+    in.close();
+    return A;
+}
+
 int main() {
-    // 1. KIEM THU NOI BO (Bo test nho co dap an biet truoc)
+    // 1. KIEM THU NOI BO
     cout << "=== KIEM THU NOI BO: BINARY SEARCH ===\n";
     vector<int> testArr = { -1, 0, 3, 5, 9, 12 };
 
@@ -41,28 +59,30 @@ int main() {
         << " | Mong doi = -1 -> " << (res2 == -1 ? "PASS" : "FAIL") << "\n\n";
 
     // 2. THUC NGHIEM DO THOI GIAN & XUAT FILE CSV
-    cout << "=== DO THOI GIAN THUC NGHIEM ===\n";
+    cout << "=== DO THOI GIAN THUC NGHIEM (DOC TU ../tests/) ===\n";
     vector<int> sizes = { 100, 500, 1000, 5000, 10000, 50000, 100000, 500000, 1000000 };
-    const int REPEATS = 10000; // Lap 10.000 lan roi lay trung binh cho chinh xac
+    const int REPEATS = 10000;
 
-    ofstream out("binary_search.csv");
+    ofstream out("../data/binary_search.csv");
+    if (!out.is_open()) {
+        cout << "Loi: Khong tao duoc file ../data/binary_search.csv (kiem tra thu muc data/)\n";
+        return 1;
+    }
     out << "n,avg_time_ns\n";
 
     cout << left << setw(12) << "n" << "Thoi gian TB (ns)\n";
     cout << "------------------------------\n";
 
     for (int n : sizes) {
-        // Tao mang da sap xep tang dan: 0, 1, 2, ..., n - 1
-        vector<int> A(n);
-        for (int i = 0; i < n; i++) {
-            A[i] = i;
-        }
+        string filename = "../tests/sorted_" + to_string(n) + ".txt";
+        vector<int> A = loadTestFile(filename);
+        if (A.empty()) continue;
 
         // Truong hop xau nhat: tim phan tu khong co trong mang (-1)
         int target = -1;
 
         auto start = high_resolution_clock::now();
-        volatile int sink = 0; // tranh trinh bien dich toi uu bo vong lap
+        volatile int sink = 0;
         for (int r = 0; r < REPEATS; r++) {
             sink += binarySearch(A, target);
         }
@@ -76,7 +96,7 @@ int main() {
     }
 
     out.close();
-    cout << "\nDa xuat file thanh cong: binary_search.csv\n";
+    cout << "\nDa xuat file thanh cong: ../data/binary_search.csv\n";
 
     return 0;
 }
