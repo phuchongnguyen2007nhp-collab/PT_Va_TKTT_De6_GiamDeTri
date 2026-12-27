@@ -3,7 +3,7 @@
 > **Thông tin kho mã chốt nộp bài**
 > - **Nhóm thực hiện:** Nhóm 3
 > - **GitHub:** `https://github.com/phuchongnguyen2007nhp-collab/PT_Va_TKTT_De6_GiamDeTri`
-> - **Mã Commit chốt phiên bản:** `626176ac33856dffc2ee66e344bc779fc02e2f3b`
+> - **Mã Commit chốt phiên bản:** `ae778eeec5bcb8e0c9ea6feac1d9c869c52bd3e4`
 
 ---
 
