@@ -36,8 +36,10 @@ PT_Va_TKTT_De6_GiamDeTri/
 
 ### Bước 1: Kiểm tra đúng commit nộp bài (tại thư mục gốc)
 ```bash
+git checkout c0b736a2360ee7861cc0a11dc26194fe41ad5bd2
+
 git log -1 --oneline
-# Kết quả hiển thị: 1af3fba ...
+# Kết quả hiển thị: mã Commit chốt phiên bản
 ```
 
 ### Bước 2: Biên dịch và chạy thực nghiệm từ thư mục `src/`
