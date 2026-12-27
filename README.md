@@ -3,7 +3,7 @@
 > **Thông tin kho mã chốt nộp bài**
 > - **Nhóm thực hiện:** Nhóm 3
 > - **GitHub:** `https://github.com/phuchongnguyen2007nhp-collab/PT_Va_TKTT_De6_GiamDeTri`
-> - **Mã Commit chốt phiên bản:** `1af3fba`
+> - **Mã Commit chốt phiên bản:** 
 
 ---
 
@@ -32,42 +32,43 @@ PT_Va_TKTT_De6_GiamDeTri/
 
 ---
 
-## 3. Cách biên dịch và chạy code C++
+## 3. Cách biên dịch và chạy code C++ (Developer Command Prompt for VS)
 
-### Bước 1: Kiểm tra đúng commit nộp bài (tại thư mục gốc)
-```bash
+
+### Bước 1: Vào thư mục gốc và kiểm tra đúng commit nộp bài
+```cmd
+cd /d D:\github\PT-Va-TKTT\PT_Va_TKTT_De6_GiamDeTri
 git log -1 --oneline
-# Kết quả hiển thị: 1af3fba ...
 ```
 
 ### Bước 2: Biên dịch và chạy thực nghiệm từ thư mục `src/`
 Đứng từ thư mục `src/` để code đọc đúng đường dẫn tương đối `../tests/` và xuất ra `../data/`:
 
-```bash
+```cmd
 cd src
 
-# --- NHÓM A: 3 bài thực nghiệm so sánh chính (xuất dữ liệu .csv) ---
-g++ -O2 -std=c++17 insertion_sort.cpp -o insertion_sort.exe && insertion_sort.exe
-g++ -O2 -std=c++17 Binary_search.cpp -o binary_search.exe && binary_search.exe
-g++ -O2 -std=c++17 interpolation_search.cpp -o interpolation_search.exe && interpolation_search.exe
-g++ -O2 -std=c++17 quickselect.cpp -o quickselect.exe && quickselect.exe
+:: --- NHÓM A: 4 bài thực nghiệm so sánh chính (xuất dữ liệu .csv) ---
+cl /O2 /std:c++17 /EHsc insertion_sort.cpp && insertion_sort.exe
+cl /O2 /std:c++17 /EHsc Binary_search.cpp && Binary_search.exe
+cl /O2 /std:c++17 /EHsc interpolation_search.cpp && interpolation_search.exe
+cl /O2 /std:c++17 /EHsc quickselect.cpp && quickselect.exe
 
-# --- NHÓM B: Các thuật toán còn lại (kiểm thử nội bộ) ---
-# Dạng 1 (Trung)
-g++ -O2 -std=c++17 topological_sort.cpp -o topological_sort.exe && topological_sort.exe
-g++ -O2 -std=c++17 johnson_trotter.cpp -o johnson_trotter.exe && johnson_trotter.exe
-g++ -O2 -std=c++17 gray_code.cpp -o gray_code.exe && gray_code.exe
+:: --- NHÓM B: Các thuật toán còn lại (kiểm thử nội bộ) ---
+:: Dạng 1 (Trung)
+cl /O2 /std:c++17 /EHsc topological_sort.cpp && topological_sort.exe
+cl /O2 /std:c++17 /EHsc johnson_trotter.cpp && johnson_trotter.exe
+cl /O2 /std:c++17 /EHsc gray_code.cpp && gray_code.exe
 
-# Dạng 2 (Phúc)
-g++ -O2 -std=c++17 fake_coin.cpp -o fake_coin.exe && fake_coin.exe
-g++ -O2 -std=c++17 russian_peasant.cpp -o russian_peasant.exe && russian_peasant.exe
-g++ -O2 -std=c++17 josephus.cpp -o josephus.exe && josephus.exe
+:: Dạng 2 (Phúc)
+cl /O2 /std:c++17 /EHsc fake_coin.cpp && fake_coin.exe
+cl /O2 /std:c++17 /EHsc russian_peasant.cpp && russian_peasant.exe
+cl /O2 /std:c++17 /EHsc josephus.cpp && josephus.exe
 
-# Dạng 3 (Phanh)
-g++ -O2 -std=c++17 euclid.cpp -o euclid.exe && euclid.exe
+:: Dạng 3 (Phanh)
+cl /O2 /std:c++17 /EHsc euclid.cpp && euclid.exe
 ```
 
-*(Ghi chú: Nếu chạy trên Linux/macOS hoặc Git Bash, bỏ đuôi `.exe` và thay `ten_file.exe` bằng `./ten_file`.)*
+*(Ghi chú: Nếu chạy bằng trình biên dịch `g++` trên Linux/macOS/Git Bash hoặc MSYS2, thay `cl /O2 /std:c++17 /EHsc <file>.cpp` thành `g++ -O2 -std=c++17 <file>.cpp -o <file>` và chạy `./<file>`.)*
 
 ---
 
@@ -81,13 +82,13 @@ g++ -O2 -std=c++17 euclid.cpp -o euclid.exe && euclid.exe
 ### Cách vẽ lại biểu đồ (`plots/`)
 Cài thư viện Python (nếu chưa có):
 
-```bash
+```cmd
 pip install pandas matplotlib
 ```
 
 Quay lại **thư mục gốc của repo** (`cd ..`) và chạy:
 
-```bash
+```cmd
 python plot_insertion.py
 python plot_search.py
 python plot_quickselect.py
