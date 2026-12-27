@@ -4,7 +4,6 @@
 > - **Nhóm thực hiện:** Nhóm 3
 > - **GitHub:** `https://github.com/phuchongnguyen2007nhp-collab/PT_Va_TKTT_De6_GiamDeTri`
 > - **Mã Commit chốt phiên bản:** `1af3fba`
-> - **Tên file nộp bài:** `3_2551012020_2551012015_255101N001.txt`
 
 ---
 
