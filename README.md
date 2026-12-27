@@ -68,4 +68,32 @@ cl /O2 /std:c++17 /EHsc josephus.cpp && josephus.exe
 cl /O2 /std:c++17 /EHsc euclid.cpp && euclid.exe
 ```
 
-*(Ghi chú: Nếu chạy bằng trình biên dịch `g++` trên Linux/macOS/Git Bash hoặc MSYS2, thay `cl /O2 /std:c++17 /EHsc <file>.cpp` thành `g++ -O2
+*(Ghi chú: Nếu chạy bằng trình biên dịch `g++` trên Linux/macOS/Git Bash hoặc MSYS2, thay `cl /O2 /std:c++17 /EHsc <file>.cpp` thành `g++ -O2 -std=c++17 <file>.cpp -o <file>` và chạy `./<file>`.)*
+
+### Bước 3: Vẽ đồ thị
+Cài thư viện Python (nếu chưa có):
+
+```cmd
+pip install pandas matplotlib
+```
+
+Quay lại **thư mục gốc của repo** và chạy:
+
+```cmd
+cd ..
+python plot_insertion.py
+python plot_search.py
+python plot_quickselect.py
+```
+
+Các biểu đồ được xuất tự động vào thư mục `plots/`:
+- `plots/insertion_sort.png`
+- `plots/binary_vs_interpolation.png`
+- `plots/quickselect_vs_sort.png`
+
+---
+
+## 4. Kiểm chứng trên LeetCode (`src/leetcode/`)
+- **Phan Thành Trung:** LeetCode 210 (*Course Schedule II*), LeetCode 89 (*Gray Code*)
+- **Nguyễn Hồng Phúc:** LeetCode 704 (*Binary Search*), LeetCode 1823 (*Find the Winner of the Circular Game*)
+- **Kongphachanh Chackkaphanh:** LeetCode 46 (*Permutations*)
