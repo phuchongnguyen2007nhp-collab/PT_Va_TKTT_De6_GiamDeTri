@@ -103,4 +103,4 @@ Các biểu đồ được xuất tự động vào thư mục `plots/`:
 ## 5. Kiểm chứng trên LeetCode (`src/leetcode/`)
 - **Phan Thành Trung:** LeetCode 210 (*Course Schedule II*), LeetCode 89 (*Gray Code*)
 - **Nguyễn Hồng Phúc:** LeetCode 704 (*Binary Search*), LeetCode 1823 (*Find the Winner of the Circular Game*)
-- **Kongphachanh Chackkaphanh:** LeetCode 46 (*Permutations*), LeetCode 215 (*Kth Largest Element in an Array*)
+- **Kongphachanh Chackkaphanh:** LeetCode 46 (*Permutations*)
